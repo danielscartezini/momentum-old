@@ -5,32 +5,28 @@
   <header class="navbar">
     <div class="nav-left">
       <a routerLink="/" class="brand">
-        <span class="brand-icon">❖</span>
+        <span class="brand-icon" aria-hidden="true">❖</span>
         <span class="brand-name">Momentum</span>
       </a>
-      <nav class="nav-links">
-        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Dashboard</a>
-        <a routerLink="/habitos/1" routerLinkActive="active">Detalhes (Demo)</a>
+      <nav class="nav-links" aria-label="Menu principal">
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Dashboard</a>
+        <a routerLink="/habitos" routerLinkActive="active">Hábitos</a>
+        <a routerLink="/estatisticas" routerLinkActive="active">Estatísticas</a>
+        <a routerLink="/configuracoes" routerLinkActive="active">Configurações</a>
       </nav>
     </div>
 
     <div class="nav-right">
-      <button class="btn-primary" (click)="openCreateModal()">+ Novo Hábito</button>
+      <button class="btn-primary" type="button" (click)="openCreateModal()">+ Novo Hábito</button>
     </div>
   </header>
 
-  <main class="main-content">
+  <main class="main-content" id="conteudo-principal">
     <router-outlet></router-outlet>
   </main>
 
   <footer class="footer">
     <span>© 2026 Momentum. Disciplina consciente e consistência diária.</span>
-    <div class="footer-links">
-      <span>Privacidade</span>
-      <span>Termos</span>
-      <span>Ajuda</span>
-    </div>
+    <span>Pequenos passos, todos os dias.</span>
   </footer>
 </div>
-
-<!-- O modal ficará aqui logo em seguida -->
