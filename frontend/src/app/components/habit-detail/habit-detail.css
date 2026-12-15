@@ -157,26 +157,11 @@
   height: 12px;
   border-radius: 3px;
   display: inline-block;
-  background: #232530;
 }
 
 .heatmap-grid {
-  display: flex;
-  gap: 5px;
   overflow-x: auto;
   padding-bottom: 0.5rem;
-}
-
-.heat-col {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.heat-cell {
-  width: 15px;
-  height: 15px;
-  border-radius: 4px;
 }
 
 /* Bottom Grid */
