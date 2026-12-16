@@ -5,7 +5,7 @@
   <header class="navbar">
     <div class="nav-left">
       <a routerLink="/" class="brand">
-        <span class="brand-icon" aria-hidden="true">❖</span>
+        <span class="brand-icon" aria-hidden="true">✦</span>
         <span class="brand-name">Momentum</span>
       </a>
       <nav class="nav-links" aria-label="Menu principal">
@@ -17,7 +17,9 @@
     </div>
 
     <div class="nav-right">
-      <button class="btn-primary" type="button" (click)="openCreateModal()">+ Novo Hábito</button>
+      <button class="btn-primary" type="button" (click)="openCreateModal()">
+        <span aria-hidden="true">+</span> Novo Hábito
+      </button>
     </div>
   </header>
 

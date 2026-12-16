@@ -1,9 +1,9 @@
-<section class="page">
+<section class="page habits-page" aria-labelledby="habits-title">
   <header class="page-heading">
     <div>
-      <p class="eyebrow">SUA ROTINA</p>
-      <h1>Meus hábitos</h1>
-      <p class="subtitle">Acompanhe suas práticas e mantenha a consistência.</p>
+      <p class="eyebrow"><span class="eyebrow-dot"></span> BIBLIOTECA DE ROTINAS</p>
+      <h1 id="habits-title">Meus hábitos</h1>
+      <p class="subtitle">Gerencie sua rotina e acompanhe cada pequeno passo.</p>
     </div>
     <span class="count">{{ habits().length }} {{ habits().length === 1 ? 'hábito' : 'hábitos' }}</span>
   </header>
@@ -22,23 +22,23 @@
       (ngModelChange)="searchQuery.set($event)">
   </label>
 
-  <div class="habit-list" aria-live="polite">
+  <div class="habit-list" aria-live="polite" aria-label="Lista de hábitos">
     @for (habit of filteredHabits(); track habit.id) {
       <article class="habit-card">
-        <span class="color-mark" [style.background-color]="habit.color" aria-hidden="true"></span>
+        <span class="habit-mark" [style.background-color]="habit.color + '20'" [style.color]="habit.color" aria-hidden="true">✦</span>
         <div class="habit-copy">
           <a class="habit-name" [routerLink]="['/habitos', habit.id]">{{ habit.habitName }}</a>
           <p>{{ habit.habitDescription || 'Sem descrição' }}</p>
         </div>
         <div class="habit-meta">
-          <span>{{ habit.frequency }}</span>
+          <span class="frequency-pill">{{ habit.frequency }}</span>
           <strong>{{ habit.completedDates.length }} {{ habit.completedDates.length === 1 ? 'conclusão' : 'conclusões' }}</strong>
         </div>
       </article>
     } @empty {
       <div class="empty-state">
         <span aria-hidden="true">✦</span>
-        <h2>{{ searchQuery() ? 'Nenhum hábito encontrado' : 'Sua lista começa aqui' }}</h2>
+        <h2>{{ searchQuery() ? 'Nenhum hábito encontrado' : 'Sua rotina começa com um passo' }}</h2>
         <p>{{ searchQuery() ? 'Tente outra busca.' : 'Crie seu primeiro hábito para acompanhar sua rotina.' }}</p>
       </div>
     }

@@ -1,15 +1,21 @@
-/* You can add global styles to this file, and also import other style files */
 :root {
-  --bg-main: #111319;
-  --bg-card: #191b22;
-  --bg-card-hover: #282a30;
-  --border-subtle: #33343b;
-  --text-primary: #e2e2ea;
-  --text-secondary: #c7c4d7;
-  --accent-primary: #c0c1ff;
-  --accent-primary-hover: #8083ff;
+  color-scheme: dark;
+  --bg-main: #0b0c10;
+  --bg-card: #14161d;
+  --bg-card-hover: #1c1f29;
+  --bg-card-high: #232733;
+  --border-subtle: #262a36;
+  --border-strong: #2e3342;
+  --text-primary: #f5f5f7;
+  --text-secondary: #a1a6b5;
+  --text-muted: #6c7282;
+  --accent-primary: #6b9eff;
+  --accent-primary-hover: #8ab4ff;
   --accent-secondary: #4edea3;
-  --accent-tertiary: #ffb95f;
+  --accent-tertiary: #f6c958;
+  --accent-coral: #ff756b;
+  --font-display: 'Crimson Pro', Georgia, serif;
+  --font-body: 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 * {
@@ -18,12 +24,26 @@
   padding: 0;
 }
 
+html {
+  min-width: 320px;
+  background: var(--bg-main);
+}
+
 body {
+  min-height: 100vh;
   background-color: var(--bg-main);
   color: var(--text-primary);
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-body);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.2;
 }
 
 a {
@@ -38,11 +58,24 @@ button {
   color: inherit;
 }
 
+input,
+textarea {
+  font: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 3px;
+}
+
 .error-message {
-  color: #f87171;
-  background: #f871711a;
-  border: 1px solid #f8717140;
-  border-radius: 8px;
+  color: var(--accent-coral);
+  background: #ff756b12;
+  border: 1px solid #ff756b40;
+  border-radius: 14px;
   padding: 0.75rem 1rem;
   margin-bottom: 1rem;
 }
@@ -132,19 +165,19 @@ button {
 }
 
 .heat-cell.level-0 {
-  background: #232530;
+  background: #262a36;
 }
 
 .heat-cell.level-1 {
-  background: color-mix(in srgb, var(--heatmap-color) 22%, #232530);
+  background: color-mix(in srgb, var(--heatmap-color) 22%, #262a36);
 }
 
 .heat-cell.level-2 {
-  background: color-mix(in srgb, var(--heatmap-color) 44%, #232530);
+  background: color-mix(in srgb, var(--heatmap-color) 44%, #262a36);
 }
 
 .heat-cell.level-3 {
-  background: color-mix(in srgb, var(--heatmap-color) 68%, #232530);
+  background: color-mix(in srgb, var(--heatmap-color) 68%, #262a36);
 }
 
 .heat-cell.level-4 {
@@ -154,4 +187,15 @@ button {
 .heat-cell[role='img']:focus-visible {
   outline: 2px solid var(--text-primary);
   outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }

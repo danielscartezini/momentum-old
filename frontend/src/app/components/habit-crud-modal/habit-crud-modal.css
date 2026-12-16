@@ -1,33 +1,38 @@
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(8, 9, 13, 0.78);
-  backdrop-filter: blur(4px);
+  z-index: 100;
   display: grid;
   place-items: center;
-  z-index: 100;
   padding: 1rem;
+  background: rgb(5 6 9 / 78%);
+  backdrop-filter: blur(8px);
 }
 
 .modal-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: 18px;
   width: 100%;
-  max-width: 520px;
-  padding: 1.75rem;
-  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5);
+  max-width: 540px;
+  max-height: min(90vh, 850px);
+  overflow-y: auto;
+  padding: clamp(1.25rem, 4vw, 1.8rem);
+  border: 1px solid var(--border-strong);
+  border-radius: 24px;
+  background: var(--bg-card);
+  box-shadow: 0 24px 80px rgb(0 0 0 / 55%);
+}
+
+.modal-header {
+  margin-bottom: 1.5rem;
 }
 
 .modal-header h2 {
-  font-size: 1.35rem;
-  margin-bottom: 0.25rem;
+  font-size: 1.8rem;
 }
 
 .modal-header p {
+  margin-top: 0.25rem;
   color: var(--text-secondary);
   font-size: 0.85rem;
-  margin-bottom: 1.4rem;
 }
 
 .form-group {
@@ -38,69 +43,78 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 0.75rem;
   margin-bottom: 0.45rem;
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   font-weight: 600;
 }
 
 .block-label {
   display: block;
   margin-bottom: 0.5rem;
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   font-weight: 600;
 }
 
 .hint {
   color: var(--text-secondary);
-  font-weight: 400;
   font-size: 0.75rem;
+  font-weight: 400;
 }
 
 .input-field {
   width: 100%;
-  background: #232530;
+  padding: 0.75rem 0.9rem;
   border: 1px solid var(--border-subtle);
-  border-radius: 10px;
-  padding: 0.7rem 0.9rem;
+  border-radius: 14px;
+  background: var(--bg-card-high);
   color: var(--text-primary);
   font-family: inherit;
   font-size: 0.9rem;
+  resize: vertical;
+  transition: border-color 150ms ease-out, box-shadow 150ms ease-out;
 }
 
 .input-field:focus {
-  outline: none;
   border-color: var(--accent-primary);
+  outline: 0;
+  box-shadow: 0 0 0 3px #6b9eff20;
 }
 
 .freq-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.5rem;
 }
 
 .freq-pill {
-  background: #232530;
+  padding: 0.55rem 0.4rem;
   border: 1px solid var(--border-subtle);
-  border-radius: 99px;
-  padding: 0.5rem 0.4rem;
-  font-size: 0.75rem;
+  border-radius: 999px;
+  background: var(--bg-card-high);
   color: var(--text-secondary);
-  transition: 0.2s;
+  font-size: 0.74rem;
+  transition: border-color 150ms ease-out, background-color 150ms ease-out, color 150ms ease-out;
+}
+
+.freq-pill:hover {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
 }
 
 .freq-pill.active {
-  background: var(--accent-primary);
-  color: #0f1015;
-  font-weight: 600;
   border-color: transparent;
+  background: var(--accent-primary);
+  color: #061326;
+  font-weight: 700;
 }
 
 .box-section {
-  background: #14151b;
-  border: 1px solid var(--border-subtle);
-  border-radius: 12px;
-  padding: 0.9rem 1rem;
   margin-bottom: 1rem;
+  padding: 0.95rem 1rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 18px;
+  background: #0b0c1066;
 }
 
 .color-tag {
@@ -110,32 +124,37 @@
 
 .color-row {
   display: flex;
-  justify-content: space-between;
-  margin-top: 0.75rem;
+  justify-content: flex-start;
+  gap: 1rem;
+  margin-top: 0.8rem;
 }
 
 .color-circle {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
   display: grid;
+  width: 2rem;
+  height: 2rem;
   place-items: center;
-  color: #0f1015;
-  font-weight: 700;
+  border-radius: 50%;
+  color: #061326;
   font-size: 0.85rem;
-  transition: transform 0.15s;
+  font-weight: 700;
+  transition: transform 150ms ease-out;
+}
+
+.color-circle:hover {
+  transform: scale(1.08);
 }
 
 .color-circle.selected {
-  outline: 2px solid #fff;
+  outline: 2px solid var(--text-primary);
   outline-offset: 3px;
-  transform: scale(1.08);
 }
 
 .reminder-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 1rem;
 }
 
 .reminder-info {
@@ -144,14 +163,18 @@
   gap: 0.75rem;
 }
 
+.bell-icon {
+  font-size: 1.15rem;
+}
+
 .reminder-info strong {
-  font-size: 0.85rem;
   display: block;
+  font-size: 0.85rem;
 }
 
 .reminder-info p {
-  font-size: 0.75rem;
   color: var(--text-secondary);
+  font-size: 0.75rem;
 }
 
 .reminder-controls {
@@ -161,11 +184,11 @@
 }
 
 .time-input {
-  background: #232530;
+  padding: 0.4rem 0.55rem;
   border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: var(--bg-card-high);
   color: var(--text-primary);
-  padding: 0.35rem 0.5rem;
-  border-radius: 8px;
   font-family: inherit;
   font-size: 0.8rem;
 }
@@ -173,30 +196,42 @@
 .toggle-check {
   width: 18px;
   height: 18px;
-  accent-color: #34d399;
+  accent-color: var(--accent-secondary);
   cursor: pointer;
 }
 
 .modal-footer {
   display: flex;
   justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
   gap: 0.75rem;
   margin-top: 1.4rem;
 }
 
 .btn-cancel {
-  padding: 0.6rem 1.1rem;
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
   color: var(--text-secondary);
   font-size: 0.85rem;
 }
 
+.btn-cancel:hover {
+  background: var(--bg-card-high);
+  color: var(--text-primary);
+}
+
 .btn-save {
+  padding: 0.65rem 1.15rem;
+  border-radius: 999px;
   background: var(--accent-primary);
-  color: #0f1015;
-  font-weight: 600;
+  color: #061326;
   font-size: 0.85rem;
-  padding: 0.6rem 1.25rem;
-  border-radius: 99px;
+  font-weight: 700;
+}
+
+.btn-save:hover:not(:disabled) {
+  background: var(--accent-primary-hover);
 }
 
 .btn-save:disabled {
@@ -204,7 +239,26 @@
   cursor: not-allowed;
 }
 
-.error-message {
+.modal-footer .error-message {
+  flex: 1 0 100%;
   font-size: 0.8rem;
-  flex-basis: 100%;
+}
+
+@media (max-width: 480px) {
+  .freq-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .reminder-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .modal-footer {
+    justify-content: stretch;
+  }
+
+  .modal-footer button {
+    flex: 1;
+  }
 }

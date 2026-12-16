@@ -3,22 +3,19 @@
 }
 
 @if (habit(); as current) {
-  <section class="detail-container">
+  <section class="detail-container" aria-labelledby="habit-detail-title">
     <div class="top-nav">
       <a routerLink="/" class="back-link">← Voltar ao Dashboard</a>
-      <span class="breadcrumb">Hábitos / <strong>{{ current.habitName }}</strong></span>
+      <nav class="breadcrumb" aria-label="Navegação estrutural">Hábitos <span aria-hidden="true">/</span> <strong>{{ current.habitName }}</strong></nav>
     </div>
 
-    <!-- Banner Principal do Hábito -->
-    <div class="hero-card">
+    <div class="hero-card" [style.--habit-color]="current.color">
       <div class="hero-left">
-        <div class="hero-icon" [style.background-color]="current.color + '25'" [style.color]="current.color">
-          ✦
-        </div>
+        <span class="hero-icon" [style.background-color]="current.color + '25'" [style.color]="current.color" aria-hidden="true">✦</span>
         <div>
           <div class="hero-title">
-            <h1>{{ current.habitName }}</h1>
-            <span class="status-pill">● Ativo</span>
+            <h1 id="habit-detail-title">{{ current.habitName }}</h1>
+            <span class="status-pill"><span aria-hidden="true">●</span> Ativo</span>
           </div>
           <p class="hero-desc">{{ current.habitDescription }}</p>
           <span class="hero-meta">Frequência: {{ current.frequency }} • Lembrete: {{ current.reminderTime || '07:30' }}</span>
@@ -26,7 +23,6 @@
       </div>
     </div>
 
-    <!-- 4 Cards de Métricas -->
     <div class="stats-grid">
       <div class="stat-card">
         <span class="stat-label">SEQUÊNCIA ATUAL</span>
@@ -71,7 +67,6 @@
       </div>
     </div>
 
-    <!-- Mapa de Calor Anual -->
     <div class="heatmap-card" [style.--heatmap-color]="current.color">
       <div class="card-header">
         <div>
@@ -125,7 +120,6 @@
       </div>
     </div>
 
-    <!-- Grid Inferior: Barras + Notas -->
     <div class="bottom-grid">
       <div class="panel-card">
         <h3>Consistência por Dia da Semana</h3>
@@ -162,7 +156,7 @@
             placeholder="Registrar uma reflexão sobre hoje..."
             (keyup.enter)="addNote()"
           />
-          <button (click)="addNote()">+ Nota</button>
+          <button type="button" (click)="addNote()">+ Nota</button>
         </div>
 
         <div class="notes-list">

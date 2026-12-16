@@ -25,19 +25,16 @@ export class HabitCrudModal implements OnInit {
   ];
 
   colors = [
-    { name: 'Roxo Índigo', hex: '#818cf8' },
-    { name: 'Verde Menta', hex: '#34d399' },
-    { name: 'Âmbar Solar', hex: '#fbbf24' },
-    { name: 'Coral Vivo', hex: '#f87171' },
-    { name: 'Azul Céu', hex: '#60a5fa' },
-    { name: 'Rosa Néon', hex: '#f472b6' },
-    { name: 'Esmeralda', hex: '#6ee7b7' }
+    { name: 'Azul sereno', hex: '#6b9eff' },
+    { name: 'Verde menta', hex: '#4edea3' },
+    { name: 'Âmbar dourado', hex: '#f6c958' },
+    { name: 'Coral', hex: '#ff756b' }
   ];
 
   formData: HabitModel = {
     habitName: '',
     habitDescription: '',
-    color: '#818cf8',
+    color: '#6b9eff',
     frequency: 'Todos os dias',
     reminderTime: '07:30',
     reminderActive: true,

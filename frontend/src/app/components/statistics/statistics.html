@@ -1,9 +1,9 @@
-<section class="page">
+<section class="page statistics-page" aria-labelledby="statistics-title">
   <header class="page-heading">
     <div>
-      <p class="eyebrow">VISÃO GERAL</p>
-      <h1>Estatísticas</h1>
-      <p class="subtitle">Uma visão conjunta do seu progresso em todos os hábitos.</p>
+      <p class="eyebrow"><span class="eyebrow-dot"></span> VISÃO ANALÍTICA</p>
+      <h1 id="statistics-title">Estatísticas gerais</h1>
+      <p class="subtitle">Acompanhe sua consistência e evolução ao longo do tempo.</p>
     </div>
     <span class="period">Esta semana</span>
   </header>
@@ -13,17 +13,17 @@
   }
 
   <section class="metrics" aria-label="Resumo das estatísticas">
-    <article class="metric-card">
+    <article class="metric-card metric-primary">
       <span>CONSISTÊNCIA SEMANAL</span>
       <strong>{{ weeklyConsistency() }}%</strong>
       <p>{{ completedThisWeek() }} conclusões nesta semana</p>
     </article>
-    <article class="metric-card">
+    <article class="metric-card metric-secondary">
       <span>HÁBITOS ACOMPANHADOS</span>
       <strong>{{ habits().length }}</strong>
       <p>Hábitos na sua rotina</p>
     </article>
-    <article class="metric-card">
+    <article class="metric-card metric-amber">
       <span>CONCLUSÕES REGISTRADAS</span>
       <strong>{{ totalCompletions() }}</strong>
       <p>Em todos os hábitos</p>

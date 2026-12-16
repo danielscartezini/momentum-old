@@ -6,22 +6,33 @@
 .page-heading,
 .section-heading {
   display: flex;
-  align-items: end;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 1rem;
 }
 
 .eyebrow {
-  color: var(--accent-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-secondary);
   font-size: 0.7rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
+}
+
+.eyebrow-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--accent-secondary);
+  box-shadow: 0 0 12px #4edea388;
 }
 
 h1 {
-  margin-top: 0.35rem;
-  font-size: clamp(1.8rem, 4vw, 2.5rem);
-  letter-spacing: -0.04em;
+  margin-top: 0.25rem;
+  font-size: clamp(2.2rem, 5vw, 3rem);
+  letter-spacing: -0.035em;
 }
 
 .subtitle,
@@ -34,9 +45,10 @@ h1 {
 }
 
 .period {
-  padding: 0.5rem 0.8rem;
+  padding: 0.45rem 0.8rem;
   border: 1px solid var(--border-subtle);
   border-radius: 999px;
+  background: var(--bg-card);
   color: var(--text-secondary);
   font-size: 0.8rem;
   white-space: nowrap;
@@ -50,15 +62,39 @@ h1 {
 
 .metric-card,
 .panel {
+  position: relative;
+  overflow: hidden;
   border: 1px solid var(--border-subtle);
-  border-radius: 1rem;
+  border-radius: 24px;
   background: var(--bg-card);
 }
 
 .metric-card {
   display: grid;
   gap: 0.55rem;
-  padding: 1.25rem;
+  padding: 1.35rem;
+}
+
+.metric-card::after {
+  position: absolute;
+  top: -3rem;
+  right: -3rem;
+  width: 7rem;
+  height: 7rem;
+  border-radius: 50%;
+  content: '';
+  filter: blur(35px);
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+.metric-primary::after { background: var(--accent-primary); }
+.metric-secondary::after { background: var(--accent-secondary); }
+.metric-amber::after { background: var(--accent-tertiary); }
+
+.metric-card > * {
+  position: relative;
+  z-index: 1;
 }
 
 .metric-card > span {
@@ -69,17 +105,17 @@ h1 {
 }
 
 .metric-card strong {
-  font-size: 2rem;
+  font-size: 2.4rem;
   font-variant-numeric: tabular-nums;
 }
 
 .metric-card p,
 .section-heading p {
-  font-size: 0.8rem;
+  font-size: 0.82rem;
 }
 
 .panel {
-  padding: 1.25rem;
+  padding: 1.4rem;
 }
 
 .heatmap-panel {
@@ -91,7 +127,7 @@ h1 {
 }
 
 .section-heading h2 {
-  font-size: 1.1rem;
+  font-size: 1.5rem;
 }
 
 .section-heading p {
@@ -103,7 +139,7 @@ h1 {
   grid-template-columns: 0.25rem minmax(140px, 1fr) minmax(100px, 1.2fr) auto;
   align-items: center;
   gap: 1rem;
-  padding: 0.9rem 0;
+  padding: 0.95rem 0;
   border-top: 1px solid var(--border-subtle);
 }
 
@@ -119,6 +155,12 @@ h1 {
   gap: 0.2rem;
 }
 
+.habit-name strong {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
 .habit-name span,
 .habit-count span {
   font-size: 0.72rem;
@@ -128,14 +170,14 @@ h1 {
   height: 0.45rem;
   overflow: hidden;
   border-radius: 999px;
-  background: var(--bg-card-hover);
+  background: var(--bg-card-high);
 }
 
 .bar {
   display: block;
   height: 100%;
   border-radius: inherit;
-  transition: width 180ms ease;
+  transition: width 180ms ease-out;
 }
 
 .habit-count {
@@ -150,7 +192,7 @@ h1 {
 }
 
 .empty-state h3 {
-  font-size: 1rem;
+  font-size: 1.25rem;
 }
 
 .empty-state p {
@@ -163,9 +205,9 @@ h1 {
   align-items: center;
   gap: 0.75rem;
   padding: 1rem 1.15rem;
-  border: 1px solid #c0c1ff33;
-  border-radius: 1rem;
-  background: #c0c1ff0d;
+  border: 1px solid #6b9eff40;
+  border-radius: 20px;
+  background: #6b9eff0d;
 }
 
 .highlight > span {
@@ -187,9 +229,13 @@ h1 {
   padding: 0.4rem 0 0.75rem;
 }
 
-@media (max-width: 680px) {
+@media (max-width: 760px) {
   .metrics {
     grid-template-columns: 1fr;
+  }
+
+  .page-heading {
+    align-items: flex-start;
   }
 
   .habit-stat {
@@ -199,5 +245,9 @@ h1 {
   .bar-wrap {
     grid-column: 2 / -1;
     grid-row: 2;
+  }
+
+  .habit-count {
+    min-width: auto;
   }
 }

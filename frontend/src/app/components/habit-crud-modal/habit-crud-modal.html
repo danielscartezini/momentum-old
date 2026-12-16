@@ -7,10 +7,11 @@
 
     <div class="form-group">
       <div class="label-row">
-        <label>Nome do Hábito</label>
+        <label for="habit-name">Nome do hábito</label>
         <span class="hint">Obrigatório</span>
       </div>
       <input
+        id="habit-name"
         type="text"
         [(ngModel)]="formData.habitName"
         placeholder="Ex: Meditação da Manhã"
@@ -20,10 +21,11 @@
 
     <div class="form-group">
       <div class="label-row">
-        <label>Descrição ou Meta</label>
+        <label for="habit-description">Descrição ou meta</label>
         <span class="hint">Intencionalidade</span>
       </div>
       <textarea
+        id="habit-description"
         rows="2"
         [(ngModel)]="formData.habitDescription"
         placeholder="Ex: 15 minutos de respiração consciente antes de ligar o notebook."
@@ -32,12 +34,13 @@
     </div>
 
     <div class="form-group">
-      <label class="block-label">Frequência</label>
-      <div class="freq-grid">
+      <label class="block-label" id="frequency-label">Frequência</label>
+      <div class="freq-grid" role="group" aria-labelledby="frequency-label">
         @for (freq of frequencies; track freq) {
           <button
             type="button"
             class="freq-pill"
+            [attr.aria-pressed]="formData.frequency === freq"
             [class.active]="formData.frequency === freq"
             (click)="formData.frequency = freq">
             {{ freq }}
@@ -58,6 +61,8 @@
             class="color-circle"
             [class.selected]="formData.color === c.hex"
             [style.background-color]="c.hex"
+            [attr.aria-label]="'Usar cor ' + c.name"
+            [attr.aria-pressed]="formData.color === c.hex"
             (click)="formData.color = c.hex">
             @if (formData.color === c.hex) { ✓ }
           </button>
@@ -75,7 +80,7 @@
       </div>
       <div class="reminder-controls">
         <input type="time" [(ngModel)]="formData.reminderTime" class="time-input" />
-        <input type="checkbox" [(ngModel)]="formData.reminderActive" class="toggle-check" />
+        <input type="checkbox" [(ngModel)]="formData.reminderActive" class="toggle-check" aria-label="Ativar lembrete" />
       </div>
     </div>
 
